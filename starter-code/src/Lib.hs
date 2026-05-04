@@ -1,6 +1,24 @@
 module Lib
-    ( someFunc
+    ( Quiz(..)
+    , Question(..)
+    , Answer(..)
     ) where
 
-someFunc :: IO ()
-someFunc = putStrLn "someFunc"
+data Quiz = Quiz
+    { quizCategory  :: String
+    , quizQuestions :: [Question]
+    } deriving (Show)
+
+data Question = Question
+    { questionName :: String
+    , questionText :: String
+    , category     :: String
+    , answers      :: [Answer]
+    , marks        :: Int
+    } deriving (Show)
+
+data Answer = Answer
+    { answerText :: String
+    , isCorrect  :: Bool
+    , feedback   :: String
+    } deriving (Show)
