@@ -1,6 +1,6 @@
 # Quiz Questions With Answers
 
-## Question 1
+## Question 1 - [1 marks]
 
 **Category:** Primitive and Object Arrays
 
@@ -15,7 +15,7 @@ Why are arrays used in programming?
 - To replace all loops in code
   _Loops often work together with arrays; arrays do not replace loops._
 
-## Question 2
+## Question 2 - [1 marks]
 
 **Category:** Primitive and Object Arrays
 
@@ -30,7 +30,7 @@ What happens when you read a number into the same variable n repeatedly in a loo
 - A syntax error occurs
   _This is valid Java syntax._
 
-## Question 3
+## Question 3 - [1 marks]
 
 **Category:** Primitive and Object Arrays
 
@@ -45,7 +45,7 @@ In Java, how do you declare an array of 10 integers?
 - int numbers = [10];
   _Invalid Java syntax._
 
-## Question 4
+## Question 4 - [1 marks]
 
 **Category:** Primitive and Object Arrays
 
@@ -60,7 +60,7 @@ What is the default value for elements in a new int array?
 - undefined
   _Java assigns defined default values._
 
-## Question 5
+## Question 5 - [1 marks]
 
 **Category:** Primitive and Object Arrays
 
@@ -75,7 +75,7 @@ How are array elements accessed in Java?
 - Randomly
   _Elements are accessed by index positions._
 
-## Question 6
+## Question 6 - [1 marks]
 
 **Category:** Primitive and Object Arrays
 
@@ -90,7 +90,7 @@ What will System.out.println(numbers[2]) print if numbers[2] has been set to 18?
 - null
   _Only object arrays can contain null references._
 
-## Question 7
+## Question 7 - [1 marks]
 
 **Category:** Primitive and Object Arrays
 
@@ -105,7 +105,7 @@ What does numbers.length return?
 - The sum of all elements
   _You must compute sums explicitly._
 
-## Question 8
+## Question 8 - [1 marks]
 
 **Category:** Primitive and Object Arrays
 
@@ -120,7 +120,7 @@ What is the main rule when dealing with input data, as described in the slides?
 - Avoid loops with input
   _Loops are typically used to process input and arrays._
 
-## Question 9
+## Question 9 - [1 marks]
 
 **Category:** Primitive and Object Arrays
 
@@ -135,7 +135,7 @@ Which of the following is a valid declaration for an array of String objects?
 - Both B and C
   _This is correct._
 
-## Question 10
+## Question 10 - [1 marks]
 
 **Category:** Primitive and Object Arrays
 
@@ -150,7 +150,7 @@ What happens if an array index outside its range is accessed?
 - The program exits successfully
   _The exception interrupts normal flow._
 
-## Question 11
+## Question 11 - [1 marks]
 
 **Category:** Primitive and Object Arrays
 
@@ -165,7 +165,7 @@ How do you print all elements of an array named words?
 - print(words.all());
   _Invalid Java code._
 
-## Question 12
+## Question 12 - [1 marks]
 
 **Category:** Primitive and Object Arrays
 
@@ -180,7 +180,7 @@ What kind of data can arrays in Java store?
 - Only Strings
   _Strings are just one kind of object._
 
-## Question 13
+## Question 13 - [1 marks]
 
 **Category:** Primitive and Object Arrays
 
@@ -195,7 +195,7 @@ In an array Person[] friends = new Person[4], what does each element initially c
 - Empty
   _There is no special Empty value in Java._
 
-## Question 14
+## Question 14 - [1 marks]
 
 **Category:** Primitive and Object Arrays
 
@@ -210,7 +210,7 @@ If an array results has 15 elements but only 12 are used, how should you calcula
 - Java automatically adjusts
   _Java does not track number of used elements._
 
-## Question 15
+## Question 15 - [1 marks]
 
 **Category:** Primitive and Object Arrays
 

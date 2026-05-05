@@ -1,50 +1,28 @@
 # Quiz Questions
 
-## Question 1
+## Question 1 - [1 marks]
 
 **Category:** Primitive and Object Arrays
 
-What is the main rule when dealing with input data, as described in the slides?
+What happens if an array index outside its range is accessed?
 
-- Never store input data
-- Always lose old input
-- Never lose input data
-- Avoid loops with input
+- Java assigns a default value
+- Java ignores the statement
+- Java throws an ArrayIndexOutOfBoundsException
+- The program exits successfully
 
-## Question 2
-
-**Category:** Primitive and Object Arrays
-
-What does numbers.length return?
-
-- The last index used
-- The total capacity of the array
-- The number of elements currently populated
-- The sum of all elements
-
-## Question 3
+## Question 2 - [1 marks]
 
 **Category:** Primitive and Object Arrays
 
-In an array Person[] friends = new Person[4], what does each element initially contain?
+How are array elements accessed in Java?
 
-- A new Person object
-- A random value
-- null
-- Empty
+- Using the get() method
+- By index starting at 0
+- By key names
+- Randomly
 
-## Question 4
-
-**Category:** Primitive and Object Arrays
-
-Why are arrays used in programming?
-
-- To store a single value of any type
-- To store many values of the same type efficiently
-- To store only numbers in sequential order
-- To replace all loops in code
-
-## Question 5
+## Question 3 - [1 marks]
 
 **Category:** Primitive and Object Arrays
 
@@ -54,4 +32,26 @@ What will System.out.println(numbers[2]) print if numbers[2] has been set to 18?
 - 2
 - 18
 - null
+
+## Question 4 - [1 marks]
+
+**Category:** Primitive and Object Arrays
+
+In Java, how do you declare an array of 10 integers?
+
+- int numbers = new int(10);
+- int numbers[] = new int[10];
+- numbers = new int[10];
+- int numbers = [10];
+
+## Question 5 - [1 marks]
+
+**Category:** Primitive and Object Arrays
+
+What does numbers.length return?
+
+- The last index used
+- The total capacity of the array
+- The number of elements currently populated
+- The sum of all elements
 

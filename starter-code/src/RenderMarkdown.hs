@@ -16,7 +16,7 @@ renderQuestionsOnly quiz =
 
 renderQ :: (Int, Question) -> String
 renderQ (n, q) =
-    "## Question " ++ show n ++ "\n\n" ++
+    "## Question " ++ show n ++ " - [" ++ show (marks q) ++ " marks]\n\n" ++
     "**Category:** " ++ category q ++ "\n\n" ++
     questionText q ++ "\n\n" ++
     concatMap (\a -> renderAnswer a ++ "\n") (answers q) ++
@@ -33,7 +33,7 @@ renderFullQuiz quiz =
 
 renderFullQ :: (Int, Question) -> String
 renderFullQ (n, q) =
-    "## Question " ++ show n ++ "\n\n" ++
+    "## Question " ++ show n ++ " - [" ++ show (marks q) ++ " marks]\n\n" ++
     "**Category:** " ++ category q ++ "\n\n" ++
     questionText q ++ "\n\n" ++
     concatMap (\a -> renderAnswerWithFeedback a ++ "\n") (answers q) ++

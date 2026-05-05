@@ -71,14 +71,29 @@ parseQuestion quizCat c =
             map parseAnswer
                 (c $/ element (X.Name (T.pack "answer") Nothing Nothing))
 
+        mks = parseMarks c
+
     in Question
         { questionName = name
         , questionText = qtxt
         , category     = qCat
         , answers      = ans
-        , marks        = 1
+        , marks        = mks
         }
 
+------------------------------------------------------------
+-- MARKS
+------------------------------------------------------------
+
+parseMarks :: Cursor -> Int
+parseMarks c =
+    case c $/ element (X.Name (T.pack "defaultgrade") Nothing Nothing)
+           &/ content of
+        (x:_) ->
+            case reads (T.unpack x) of
+                [(n, "")] -> round n
+                _         -> 1   --if fails
+        [] -> 1                  --if missing
 
 ------------------------------------------------------------
 -- CATEGORY

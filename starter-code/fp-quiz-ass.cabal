@@ -30,6 +30,7 @@ library
       Quiz
       RenderMarkdown
       Shuffle
+      Validation
   other-modules:
       Paths_fp_quiz_ass
   autogen-modules:
