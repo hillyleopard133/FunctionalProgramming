@@ -80,3 +80,17 @@ main = do
     case result of
         Left err -> putStrLn ("FAILED: " ++ err)
         Right q  -> writeFile "paper.md" (renderQuestionsOnly q)
+
+
+    
+    let failureSpec = PaperSpec
+            { questionCount = 5
+            , totalMarks = 5
+            , categoryMinimum = [("Primitive and Object Arrays", 6)]
+            }
+
+    result <- generatePaper failureSpec quiz
+
+    case result of
+        Left err ->  writeFile "failurePaper.md" ("# FAILED PAPER\n\n## Error\n" ++ err)
+        Right q  -> writeFile "failurePaper.md" (renderQuestionsOnly q)
