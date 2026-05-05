@@ -25,8 +25,8 @@ main = do
     -- RENDER QUIZ
     ------------------------------------------------------------
 
-    writeFile "questions.md" (renderQuestionsOnly quiz)
-    writeFile "questionsWithAnswers.md" (renderFullQuiz quiz)
+    writeFile "markdown/questions.md" (renderQuestionsOnly quiz)
+    writeFile "markdown/questionsWithAnswers.md" (renderFullQuiz quiz)
 
     ------------------------------------------------------------
     -- SHUFFLE FULL QUIZ
@@ -38,7 +38,7 @@ main = do
     then error "Invalid shuffled paper generated"
     else return ()
 
-    writeFile "shuffledAll.md" (renderQuestionsOnly shuffledQuiz)
+    writeFile "markdown/shuffledAll.md" (renderQuestionsOnly shuffledQuiz)
 
     ------------------------------------------------------------
     -- TAKE SUBSET 
@@ -52,7 +52,7 @@ main = do
 
     let subsetQuiz5 = quiz { quizQuestions = subset5 }
 
-    writeFile "shuffled5.md" (renderQuestionsOnly subsetQuiz5)
+    writeFile "markdown/shuffled5.md" (renderQuestionsOnly subsetQuiz5)
 
     shuffled8 <- shuffle (quizQuestions quiz)
     let subset8 = take 8 shuffled8
@@ -63,7 +63,7 @@ main = do
 
     let subsetQuiz8 = quiz { quizQuestions = subset8 }
 
-    writeFile "shuffled8.md" (renderQuestionsOnly subsetQuiz8)
+    writeFile "markdown/shuffled8.md" (renderQuestionsOnly subsetQuiz8)
 
     ------------------------------------------------------------
     -- PAPER GENERATION
@@ -79,10 +79,9 @@ main = do
 
     case result of
         Left err -> putStrLn ("FAILED: " ++ err)
-        Right q  -> writeFile "paper.md" (renderQuestionsOnly q)
+        Right q  -> writeFile "markdown/paper.md" (renderQuestionsOnly q)
 
 
-    
     let failureSpec = PaperSpec
             { questionCount = 5
             , totalMarks = 5
@@ -92,5 +91,5 @@ main = do
     result <- generatePaper failureSpec quiz
 
     case result of
-        Left err ->  writeFile "failurePaper.md" ("# FAILED PAPER\n\n## Error\n" ++ err)
-        Right q  -> writeFile "failurePaper.md" (renderQuestionsOnly q)
+        Left err ->  writeFile "markdown/failurePaper.md" ("# FAILED PAPER\n\n## Error\n" ++ err)
+        Right q  -> writeFile "markdown/failurePaper.md" (renderQuestionsOnly q)

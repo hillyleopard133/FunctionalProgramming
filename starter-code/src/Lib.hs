@@ -28,4 +28,4 @@ data PaperSpec = PaperSpec
     { totalMarks      :: Int
     , questionCount   :: Int
     , categoryMinimum :: [(String, Int)]
-    }
+    } deriving (Show)
