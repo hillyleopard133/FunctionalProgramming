@@ -5,10 +5,12 @@ import Parser
 import RenderMarkdown
 import Shuffle
 import Validation
+import PaperGen
 
 main :: IO ()
 main = do
     quiz <- parseQuiz "data/arrays-mcq-.xml"
+    --quiz <- parseQuiz "data/methods-and-driver.xml"
 
     if not (validQuiz quiz)
     then error "Invalid quiz loaded from XML"
@@ -41,24 +43,40 @@ main = do
     ------------------------------------------------------------
     -- TAKE SUBSET 
     ------------------------------------------------------------
-    shuffledQs <- shuffle (quizQuestions quiz)
-    let subset = take 5 shuffledQs
+    shuffled5 <- shuffle (quizQuestions quiz)
+    let subset5 = take 5 shuffled5
 
-    if not (validPaper subset)
+    if not (validPaper subset5)
         then error "Invalid subset"
         else return ()
 
-    let subsetQuiz = quiz { quizQuestions = subset }
+    let subsetQuiz5 = quiz { quizQuestions = subset5 }
 
-    writeFile "shuffled5.md" (renderQuestionsOnly subsetQuiz)
+    writeFile "shuffled5.md" (renderQuestionsOnly subsetQuiz5)
 
-    shuffledQs <- shuffle (quizQuestions quiz)
-    let subset = take 8 shuffledQs
+    shuffled8 <- shuffle (quizQuestions quiz)
+    let subset8 = take 8 shuffled8
 
-    if not (validPaper subset)
+    if not (validPaper subset8)
         then error "Invalid subset"
         else return ()
 
-    let subsetQuiz = quiz { quizQuestions = subset }
+    let subsetQuiz8 = quiz { quizQuestions = subset8 }
 
-    writeFile "shuffled8.md" (renderQuestionsOnly subsetQuiz)
+    writeFile "shuffled8.md" (renderQuestionsOnly subsetQuiz8)
+
+    ------------------------------------------------------------
+    -- PAPER GENERATION
+    ------------------------------------------------------------
+
+    let spec = PaperSpec
+            { questionCount = 5
+            , totalMarks = 5
+            , categoryMinimum = [("Primitive and Object Arrays", 3)]
+            }
+
+    result <- generatePaper spec quiz
+
+    case result of
+        Left err -> putStrLn ("FAILED: " ++ err)
+        Right q  -> writeFile "paper.md" (renderQuestionsOnly q)

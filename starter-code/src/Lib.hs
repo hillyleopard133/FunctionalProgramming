@@ -2,6 +2,7 @@ module Lib
     ( Quiz(..)
     , Question(..)
     , Answer(..)
+    , PaperSpec(..)
     ) where
 
 data Quiz = Quiz
@@ -22,3 +23,9 @@ data Answer = Answer
     , isCorrect  :: Bool
     , feedback   :: String
     } deriving (Show)
+
+data PaperSpec = PaperSpec
+    { totalMarks      :: Int
+    , questionCount   :: Int
+    , categoryMinimum :: [(String, Int)]
+    }
