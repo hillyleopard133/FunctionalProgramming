@@ -29,6 +29,7 @@ library
       Parser
       Quiz
       RenderMarkdown
+      Shuffle
   other-modules:
       Paths_fp_quiz_ass
   autogen-modules:
@@ -38,6 +39,7 @@ library
   ghc-options: -Wall -Wcompat -Widentities -Wincomplete-record-updates -Wincomplete-uni-patterns -Wmissing-export-lists -Wmissing-home-modules -Wpartial-fields -Wredundant-constraints
   build-depends:
       base >=4.7 && <5
+    , random
     , text
     , xml-conduit
   default-language: Haskell2010
@@ -54,6 +56,7 @@ executable fp-quiz-ass-exe
   build-depends:
       base >=4.7 && <5
     , fp-quiz-ass
+    , random
     , text
     , xml-conduit
   default-language: Haskell2010
@@ -71,6 +74,7 @@ test-suite fp-quiz-ass-test
   build-depends:
       base >=4.7 && <5
     , fp-quiz-ass
+    , random
     , text
     , xml-conduit
   default-language: Haskell2010
