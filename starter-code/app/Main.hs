@@ -2,14 +2,16 @@ module Main where
 
 import Lib
 import Parser
-import Quiz
+import RenderMarkdown
 
 main :: IO ()
 main = do
-    result <- parseQuiz "data/arrays-mcq-.xml"
+    quiz <- parseQuiz "data/arrays-mcq-.xml"
 
     putStrLn "\n=== QUIZ LOADED ==="
-    print result
+    print quiz
 
-    putStrLn ("\nTotal questions: " ++ show (countQuestions result))
-    putStrLn ("MCQs: " ++ show (countMCQ result))
+    putStrLn ("\nTotal questions: " ++ show (length (quizQuestions quiz)))
+
+    writeFile "questions.md" (renderQuestionsOnly quiz)
+    writeFile "questionsWithAnswers.md" (renderFullQuiz quiz)

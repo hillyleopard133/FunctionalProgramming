@@ -61,8 +61,10 @@ parseAnswer c =
 ------------------------------------------------------------
 
 parseQuestion :: String -> Cursor -> Question
-parseQuestion cat c =
-    let name = clean (firstChild "text" (firstChild "name" c))
+parseQuestion quizCat c =
+    let qCat = formatCategory (cleanCategory (resolveCategory quizCat (parseQuestionCategory c)))
+
+        name = clean (firstChild "text" (firstChild "name" c))
         qtxt = clean (firstChild "text" (firstChild "questiontext" c))
 
         ans =
@@ -72,10 +74,11 @@ parseQuestion cat c =
     in Question
         { questionName = name
         , questionText = qtxt
-        , category     = cat
+        , category     = qCat
         , answers      = ans
         , marks        = 1
         }
+
 
 ------------------------------------------------------------
 -- CATEGORY
@@ -88,6 +91,29 @@ parseCategory c =
            &/ content of
         (x:_) -> T.unpack x
         []    -> "Unknown"
+
+parseQuestionCategory :: Cursor -> Maybe String
+parseQuestionCategory c =
+    case c $// element (X.Name (T.pack "category") Nothing Nothing)
+           &/ element (X.Name (T.pack "text") Nothing Nothing)
+           &/ content of
+        (x:_) -> Just (T.unpack x)
+        []    -> Nothing
+
+resolveCategory :: String -> Maybe String -> String
+resolveCategory quizCat maybeCat =
+    case maybeCat of
+        Just c  -> c
+        Nothing -> quizCat
+
+cleanCategory :: String -> String
+cleanCategory = reverse . takeWhile (/= '/') . reverse
+
+formatCategory :: String -> String
+formatCategory = map replaceUnderscore . cleanCategory
+  where
+    replaceUnderscore '_' = ' '
+    replaceUnderscore c   = c
 
 ------------------------------------------------------------
 -- MAIN PARSER

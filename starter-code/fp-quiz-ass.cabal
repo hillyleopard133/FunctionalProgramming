@@ -28,6 +28,7 @@ library
       Lib
       Parser
       Quiz
+      RenderMarkdown
   other-modules:
       Paths_fp_quiz_ass
   autogen-modules:
